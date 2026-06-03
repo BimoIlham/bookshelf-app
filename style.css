@@ -1,0 +1,190 @@
+/* --- Konfigurasi Warna Dasar --- */
+:root {
+  --primary-color: #4F46E5; /* Warna ungu kebiruan modern */
+  --primary-hover: #4338CA;
+  --bg-color: #F3F4F6;
+  --surface-color: #FFFFFF;
+  --text-main: #1F2937;
+  --text-muted: #6B7280;
+  --danger-color: #EF4444;
+  --success-color: #10B981;
+  --border-color: #E5E7EB;
+}
+
+/* --- Reset & Base --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* --- Layout Utama --- */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--surface-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  color: var(--primary-color);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+section {
+  background: var(--surface-color);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  color: var(--text-main);
+}
+
+/* --- Styling Form --- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Menata khusus untuk input checkbox agar sejajar */
+form > div:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* --- Styling Tombol Utama --- */
+button {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+button[type="submit"] {
+  background-color: var(--primary-color);
+  color: white;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--primary-hover);
+}
+
+/* --- Styling Item Buku (Menggunakan Atribut Selector) --- */
+[data-testid="bookItem"] {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: transform 0.2s ease;
+}
+
+[data-testid="bookItem"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+[data-testid="bookItemTitle"] {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  margin-bottom: 0.25rem;
+}
+
+[data-testid="bookItemAuthor"],
+[data-testid="bookItemYear"] {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Container untuk tombol-tombol aksi pada kartu buku */
+[data-testid="bookItem"] > div {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+[data-testid="bookItemIsCompleteButton"] {
+  background-color: var(--success-color);
+  color: white;
+}
+[data-testid="bookItemIsCompleteButton"]:hover {
+  background-color: #059669; /* Gelap sedikit saat di-hover */
+}
+
+[data-testid="bookItemDeleteButton"] {
+  background-color: var(--danger-color);
+  color: white;
+}
+[data-testid="bookItemDeleteButton"]:hover {
+  background-color: #DC2626;
+}
+
+[data-testid="bookItemEditButton"] {
+  background-color: var(--text-muted);
+  color: white;
+}
+[data-testid="bookItemEditButton"]:hover {
+  background-color: #4B5563;
+}
